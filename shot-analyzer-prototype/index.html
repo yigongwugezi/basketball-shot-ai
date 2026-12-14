@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d0f0e" />
+    <link rel="icon" href="data:," />
+    <title>P-SHOT 个人投篮分析</title>
+    <link rel="stylesheet" href="./styles.css?v=20261010-conditional-inference" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="product-header">
+        <a class="brand" href="/" aria-label="P-MOTION 首页"><span>P</span><b>SHOT</b><small>单次投篮实验室</small></a>
+        <nav class="sport-switch" aria-label="产品导航"><a href="/basketball" aria-current="page">投篮</a><a href="/running">跑步</a><a href="/squat">深蹲</a></nav>
+        <button id="serviceRetry" class="header-meta" type="button" title="重新连接分析服务"><i id="serviceDot" aria-hidden="true"></i><span id="serviceStatus">正在连接分析服务…</span></button>
+      </header>
+
+      <section id="top" class="capture-shell">
+        <div class="capture-intro">
+          <div><p class="hero-kicker"><span>新建分析</span></p><h1>上传一次投篮</h1></div>
+
+        </div>
+
+        <div class="capture-card">
+          <div class="capture-card-head"><div><strong>投篮视频</strong></div><small>单次投篮 · 3–10 秒 · 横屏侧拍</small></div>
+          <input id="videoInput" class="file-input" type="file" accept="video/*" />
+          <div class="upload-workspace">
+            <div class="preview-panel">
+              <video id="videoPreview" controls playsinline></video>
+              <div id="emptyPreview" class="empty-preview">
+                <p class="stage-code"><span>01</span> VIDEO INPUT</p>
+                <div class="camera-mark" aria-hidden="true"><i></i></div>
+                <strong>上传投篮视频</strong>
+                <small>完整拍到双脚、身体、篮球和随挥</small>
+                <button id="chooseVideoButton" class="preview-upload-button" type="button"><b>选择投篮视频</b><small>MP4、MOV 等常见格式</small></button>
+                <div class="capture-specs" aria-hidden="true"><span>侧面机位</span><span>全身入镜</span><span>单次投篮</span></div>
+              </div>
+            </div>
+            <aside class="upload-sidebar">
+              <details class="capture-guide" open>
+                <summary>拍摄要求</summary>
+                <ul>
+                  <li><b>机位</b><span>横屏，投手侧面，腰部附近高度。</span></li>
+                  <li><b>画面</b><span>拍全双脚、身体、篮球和随挥。</span></li>
+                  <li><b>视频</b><span>一个完整投篮，3–10 秒，不剪切。</span></li>
+                </ul>
+              </details>
+              <div class="output-preview">
+                <p>分析后先看</p>
+                <ol>
+                  <li><span>01</span><b>最重要的一条观察</b></li>
+                  <li><span>02</span><b>对应动作画面</b></li>
+                  <li><span>03</span><b>下一球怎么调整</b></li>
+                </ol>
+              </div>
+              <div class="shot-context-fields" aria-label="本次投篮背景">
+                <label><span>投篮距离</span><select id="shotDistance"><option value="UNKNOWN">不确定</option><option value="MID_RANGE">中距离</option><option value="THREE_POINT">三分</option></select></label>
+                <label><span>这次最想解决</span><select id="shotConcern"><option value="UNSPECIFIED">先看整体动作</option><option value="CHECK_ONLY">没明显不舒服，只想检查</option><option value="CONSISTENCY">命中不稳定</option><option value="RANGE">投不远 / 感觉费力</option><option value="DIRECTION">左右方向不稳</option><option value="COMFORT">动作感觉别扭</option></select></label>
+                <small>告诉我们距离和感受，建议会更贴近这次练习。</small>
+              </div>
+              <label class="dropzone" for="videoInput">
+                <span class="drop-icon" aria-hidden="true">＋</span>
+                <span><strong id="selectedFileLabel">选择视频</strong><small id="selectedFileHint">MP4、MOV 等常见格式</small></span>
+                <b id="browseFileLabel">浏览文件</b>
+              </label>
+              <div class="controls">
+                <button id="analyzeButton" type="button" disabled>选择视频后开始分析</button>
+                <button id="resetButton" type="button" class="secondary" disabled hidden>重新选择</button>
+              </div>
+              <div id="analysisProgress" class="analysis-progress" role="status" aria-live="polite" hidden>
+                <div class="progress-heading"><strong id="progressTitle">正在读取视频</strong><span id="progressTime">0 秒</span></div>
+                <div class="progress-track" aria-hidden="true"><i id="progressBar"></i></div>
+                <small id="progressHint">首次分析可能需要几分钟，完成后会自动显示结果。</small>
+              </div>
+              <p id="appNotice" class="app-notice" aria-live="polite" hidden></p>
+              <p class="privacy-note"><span aria-hidden="true">●</span> 视频仅用于本次分析</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="results" aria-label="分析结果" hidden>
+        <div class="results-header">
+          <div class="results-title"><p class="eyebrow">本次投篮</p><h2>分析结果</h2><p id="resultsFileName" class="results-file">当前视频</p></div>
+          <div class="results-header-actions"><div class="report-action-row" aria-live="polite"><button id="analyzeAnotherButton" type="button" class="analyze-another">分析新视频</button><button id="copySummaryButton" type="button" class="summary-copy" hidden>复制结论</button><button id="downloadReportButton" type="button" class="report-download" hidden>导出报告</button></div></div>
+        </div>
+        <section id="captureScopeNotice" class="capture-scope-notice" aria-live="polite" hidden></section>
+        <p id="coachServiceNote" class="plain-note" role="status" hidden></p>
+        <section id="coachSummary" class="diagnosis-hero" aria-live="polite"></section>
+
+        <nav class="result-nav" aria-label="结果内容">
+          <button type="button" data-result-target="processedReview"><span>01</span>动作回放</button>
+          <button type="button" data-result-target="diagnosisDetails"><span>02</span>判断依据</button>
+          <button type="button" data-result-target="flightDetails"><span>03</span>篮球路线</button>
+          <button type="button" data-result-target="keyframesDetails"><span>04</span>关键画面</button>
+        </nav>
+
+        <details id="processedReview" class="detail-panel processed-review" hidden>
+          <summary><span><b>看完整动作回放</b><small>在原视频上查看身体动作和篮球位置</small></span><i aria-hidden="true"></i></summary>
+          <div class="detail-content">
+            <div class="review-player">
+              <div class="review-stage">
+                <canvas id="processedReviewCanvas" aria-label="带人体骨架和篮球位置的完整分析回放"></canvas>
+                <span id="processedReviewEvent" class="review-event">完整动作</span>
+                <div id="processedReviewLegend" class="review-legend"></div>
+              </div>
+              <div id="processedReviewJumps" class="review-jumps" aria-label="跳到动作关键时刻"></div>
+              <p id="processedReviewGuide" class="review-guide">点一个关键时刻，看看这一段应该注意什么。</p>
+              <div class="review-controls">
+                <button id="processedReviewPrevious" type="button" class="review-step" aria-label="上一帧" aria-keyshortcuts="ArrowLeft">−1 帧</button>
+                <button id="processedReviewPlay" type="button" aria-keyshortcuts="Space">播放回放</button>
+                <button id="processedReviewNext" type="button" class="review-step" aria-label="下一帧" aria-keyshortcuts="ArrowRight">+1 帧</button>
+                <strong id="processedReviewPosition">第 — 帧</strong>
+                <label class="review-speed"><span>速度</span><select id="processedReviewSpeed" aria-label="回放速度"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option></select></label>
+                <input id="processedReviewSlider" type="range" min="0" max="0" value="0" aria-label="动作回放进度" />
+              </div>
+            </div>
+            <div id="processedReviewStats" class="review-stats"></div>
+            <p id="processedReviewNote" class="plain-note">虚线只帮助回看篮球短暂消失的位置，不参与速度、角度或动作判断。</p>
+          </div>
+        </details>
+        <details id="secondaryFindings" class="detail-panel secondary-findings" hidden></details>
+
+        <div class="detail-heading"><div><p id="detailHeadingLabel" class="eyebrow">完整报告</p><h2>回看完整动作</h2></div><p>按下面的模块回看动作、球路和拍摄细节。</p></div>
+        <div class="detail-stack">
+          <details id="diagnosisDetails" class="detail-panel evidence-detail">
+            <summary><span><b>为什么这样判断</b><small>查看支撑主要建议的动作和数字</small></span><i aria-hidden="true"></i></summary>
+            <div class="detail-content">
+              <section id="analysisSummary" class="analysis-summary" aria-live="polite"></section>
+              <div id="metricsList" class="metrics-list"></div>
+            </div>
+          </details>
+
+          <details id="flightDetails" class="detail-panel">
+            <summary><span><b>篮球路线</b><small>看看球在哪里出现、路线是否完整</small></span><i aria-hidden="true"></i></summary>
+            <div class="detail-content">
+              <div class="section-title-row">
+                <div><p class="eyebrow">篮球路线</p><h2>这次看到了多少篮球</h2></div>
+                <span id="flightStatus" class="status neutral">等待分析</span>
+              </div>
+              <div id="flightVisualization" class="flight-visualization"><div class="empty-state">分析后显示篮球轨迹。</div></div>
+              <div id="flightSummary" class="flight-summary"></div>
+              <div id="trajectoryLegend" class="trajectory-legend" aria-label="篮球轨迹图例" hidden>
+                <span><i class="legend-dot held"></i>离手前持球移动</span>
+                <span><i class="legend-dot observed"></i>离手后直接观测</span>
+                <span><i class="legend-dot trusted"></i>飞行拟合</span>
+                <span><i class="legend-dot estimated"></i>短暂缺失补位</span>
+                <span><i class="legend-dot gap"></i>中间缺帧</span>
+              </div>
+            </div>
+          </details>
+
+          <details id="keyframesDetails" class="detail-panel keyframes-panel">
+            <summary><span><b>动作关键画面</b><small>查看准备、下沉、出手、随挥和落地</small></span><i aria-hidden="true"></i></summary>
+            <div class="detail-content"><div id="framesGrid" class="frames-grid"></div></div>
+          </details>
+
+          <details class="detail-panel">
+            <summary><span><b>这段视频拍得够不够清楚</b><small>查看哪些内容看清了、下次怎么拍</small></span><i aria-hidden="true"></i></summary>
+            <div class="detail-content two-column-detail">
+              <section><p class="eyebrow">哪些结果可以使用</p><h2>这段视频拍得够不够清楚</h2><div id="qualityList" class="quality-list"></div></section>
+              <section><p class="eyebrow">系统看到了什么</p><h2>分析过程</h2><ol id="pipelineList" class="pipeline-list"></ol><details class="nested-details"><summary>视频信息</summary><div id="videoInfoList" class="video-info-list"></div></details></section>
+            </div>
+          </details>
+
+          <details class="detail-panel technical-detail">
+            <summary><span><b>原始数据</b><small>逐帧画面和系统记录，教练或排查问题时再看</small></span><i aria-hidden="true"></i></summary>
+            <div class="detail-content">
+              <div id="releaseFusionEvidence" class="release-fusion-evidence"></div>
+              <div id="ballTrackEvidence" class="ball-track-evidence"></div>
+
+              <details id="frameInspector" class="frame-inspector">
+                <summary>逐帧查看分析结果</summary>
+                <p class="section-copy">可检查人体骨架、可能的篮球位置、已确认的球路和出手区间。</p>
+                <div id="denseObservationSummary" class="evidence-grid dense-observation-summary"></div>
+                <div class="inspector-toolbar">
+                  <button id="playObservationFrames" type="button">播放分析帧</button>
+                  <button id="previousObservationFrame" type="button" class="secondary">上一帧</button>
+                  <strong id="observationFramePosition">第 — / — 帧</strong>
+                  <button id="nextObservationFrame" type="button" class="secondary">下一帧</button>
+                </div>
+                <input id="observationFrameSlider" class="frame-slider" type="range" min="0" max="0" value="0" aria-label="逐帧检查滑块" />
+                <div class="inspector-layout">
+                  <canvas id="observationFrameCanvas"></canvas>
+                  <div>
+                    <fieldset class="overlay-toggles">
+                      <legend>画面标记</legend>
+                      <label><input type="checkbox" data-overlay="pose" checked />人体骨架</label>
+                      <label><input type="checkbox" data-overlay="general" />可能的篮球位置</label>
+                      <label><input type="checkbox" data-overlay="release" />出手附近的篮球位置</label>
+                      <label><input type="checkbox" data-overlay="selected" checked />选中轨迹</label>
+                      <label><input type="checkbox" data-overlay="trusted" checked />可信飞行段</label>
+                      <label><input type="checkbox" data-overlay="epoch" checked />出手区间</label>
+                    </fieldset>
+                    <div id="observationFrameStatus" class="observation-status"></div>
+                    <details class="nested-details"><summary>帧数据</summary><pre id="observationFrameRaw" class="raw-details"></pre></details>
+                  </div>
+                </div>
+                <div id="observationTimeline" class="observation-timeline" aria-label="篮球观测时间线"></div>
+                <div class="timeline-legend">
+                  <span><i class="timeline-swatch detected"></i>检测到</span>
+                  <span><i class="timeline-swatch missing"></i>缺失</span>
+                  <span><i class="timeline-swatch multiple"></i>多个可能位置</span>
+                  <span><i class="timeline-swatch trusted"></i>可信飞行段</span>
+                  <span><i class="timeline-swatch epoch"></i>出手区间</span>
+                </div>
+              </details>
+
+              <details class="developer-details"><summary>开发者数据</summary><div id="releaseBallEvidence" class="release-ball-evidence"></div><pre id="rawDeveloperDetails" class="raw-details"></pre></details>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <div id="imageModal" class="image-modal" aria-hidden="true"><button id="imageModalClose" class="image-modal-close" type="button">关闭</button><img id="imageModalImg" alt="动作关键帧大图" /></div>
+    <script src="./diagnostic-catalog.js?v=20260929-rear-view"></script>
+    <script src="./ui-model.js?v=20261010-conditional-inference"></script>
+    <script src="./app.js?v=20261010-conditional-inference"></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+fastapi==0.141.1
+uvicorn==0.53.0
+python-multipart==0.0.32
+ultralytics==8.4.132
+rtmlib==0.0.16

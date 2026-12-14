@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="P·SHOT 全新独立交互原型：用视频证据解释一次投篮，并给出下一球的练习提示。">
+  <title>P·SHOT — 投篮训练工作台</title>
+  <script>if (location.pathname.startsWith('/next/')) document.documentElement.dataset.liveLoading = 'true';</script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="live.css?v=20261105-video">
+</head>
+<body>
+  <main id="startup-loading" class="startup-error" role="status"><h1>正在打开投篮分析</h1></main>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <a class="brand" href="#home" data-route="home" aria-label="P·SHOT 首页">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span><strong>P·SHOT</strong><small>投篮训练工作台</small></span>
+      </a>
+
+      <nav class="primary-nav">
+        <button class="nav-item is-active" type="button" data-route="home" aria-current="page">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4Z"/></svg>
+          <span>工作台</span>
+        </button>
+        <button class="nav-item" type="button" data-route="analyze">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>
+          <span>新建分析</span>
+        </button>
+        <button class="nav-item" type="button" data-route="report">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>
+          <span>示例报告</span>
+        </button>
+        <button class="nav-item" type="button" data-route="library">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 4h8v3M8 11h8M8 15h5"/></svg>
+          <span>训练记录</span>
+        </button>
+      </nav>
+
+      <section class="sidebar-focus" aria-labelledby="focus-title">
+        <p class="eyebrow">当前支持</p>
+        <h2 id="focus-title">一个人，一次完整投篮</h2>
+        <p>看清这球的动作，找到下一球怎么练。</p>
+      </section>
+
+      <div class="sidebar-profile">
+        <span class="avatar" aria-hidden="true">林</span>
+        <span><strong>林同学</strong><small>个人训练计划</small></span>
+        <span class="quiet-badge">体验版</span>
+      </div>
+    </aside>
+
+    <header class="mobile-header">
+      <a class="brand compact" href="#home" data-route="home"><span class="brand-mark">P</span><strong>P·SHOT</strong></a>
+      <button class="icon-button" type="button" data-route="analyze" aria-label="新建分析">＋</button>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <div id="live-status" class="sr-only" role="status" aria-live="polite"></div>
+
+      <section class="view is-active" data-view="home" aria-labelledby="home-title">
+        <header class="page-header home-header">
+          <div>
+            <p class="eyebrow">晚上好，林同学</p>
+            <h1 id="home-title">看懂这一球，练好下一球。</h1>
+            <p>上传一段完整投篮，回看出手动作。</p>
+          </div>
+          <button class="button button-primary" type="button" data-route="analyze">开始一次分析 <span aria-hidden="true">→</span></button>
+        </header>
+
+        <section class="hero-grid" aria-label="训练概览">
+          <article class="feature-card court-card">
+            <div class="feature-copy">
+              <span class="status-chip positive"><i></i> 单人 · 单次投篮</span>
+              <p class="eyebrow">从一个清晰的动作开始</p>
+              <h2>哪里值得留意，<br>画面告诉你。</h2>
+              <p>找到一次投篮中的关键时刻，看懂动作衔接，再带着一条明确提示去练习。</p>
+              <button class="text-button" type="button" data-route="report">查看投篮报告 <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="court-visual" aria-hidden="true">
+              <div class="court-line"></div><div class="court-circle"></div>
+              <div class="ball ball-a"></div><div class="ball ball-b"></div><div class="ball ball-c"></div>
+              <div class="release-label">释放</div>
+            </div>
+          </article>
+
+          <aside class="week-card">
+            <div class="card-heading"><div><p class="eyebrow">当前分析范围</p><h2>这一球能看什么</h2></div></div>
+            <ol class="current-capabilities"><li><strong>动作与关键时刻</strong><span>身体姿态、动作阶段、离手与随挥</span></li><li><strong>篮球路线</strong><span>回看篮球飞行路线；拍得足够清楚时，再计算速度和角度</span></li><li><strong>建议与拍摄反馈</strong><span>有依据才建议调整，看不清时说明原因</span></li></ol>
+            <p class="muted">当前先完成单次分析。跨球比较与个人基线尚未开放。</p>
+          </aside>
+        </section>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">快速开始</p><h2>拍好，再分析</h2></div>
+          <button class="text-button" type="button" data-route="analyze">查看完整拍摄要求</button>
+        </div>
+        <section class="quick-grid">
+          <article class="quick-card"><span class="step-number">01</span><div class="quick-icon camera-icon" aria-hidden="true"></div><h3>侧面拍完整动作</h3><p>固定机位，全身和篮球都留在画面内。</p></article>
+          <article class="quick-card"><span class="step-number">02</span><div class="quick-icon time-icon" aria-hidden="true"></div><h3>只留一次投篮</h3><p>建议 3–10 秒，包含准备、出手和落地。</p></article>
+          <article class="quick-card action-card"><span class="step-number">03</span><div><h3>准备好了？</h3><p>使用模拟流程体验完整分析。</p></div><button class="round-button" type="button" data-route="analyze" aria-label="开始新分析">→</button></article>
+        </section>
+
+        <div class="section-heading"><div><p class="eyebrow">最近分析 · 示例</p><h2>你的训练记录</h2></div><button class="text-button" type="button" data-route="library">查看全部</button></div>
+        <div class="recent-list" id="home-recent-list"></div>
+      </section>
+
+      <section class="view" data-view="analyze" aria-labelledby="analyze-title" hidden>
+        <header class="page-header compact-header">
+          <div><p class="eyebrow">个人训练 / 单次投篮</p><h1 id="analyze-title">看清动作，从这一球开始。</h1><p>一段视频，一个值得关注的细节。</p></div>
+          <span class="prototype-badge">本地体验</span>
+        </header>
+        <div class="experience-note">体验版 · 视频仅在本机预览，分析结果为示例。</div>
+        <ol class="flow-steps" aria-label="分析步骤"><li class="is-active">01 选择单球视频</li><li>02 确认训练背景</li><li>03 看懂分析结果</li></ol>
+
+        <div class="analyze-layout">
+          <section class="upload-panel" aria-labelledby="upload-title">
+            <div class="panel-heading"><div><h2 id="upload-title">投篮视频</h2></div><span class="quiet-badge">01 / 选择片段</span></div>
+            <input id="video-file" class="sr-only" type="file" accept="video/mp4,video/quicktime,video/webm" aria-label="选择投篮视频" aria-describedby="file-error">
+            <label class="drop-zone" id="drop-zone" for="video-file">
+              <svg class="upload-court" viewBox="0 0 640 420" aria-hidden="true"><path d="M-50 385 292 163H656M36 438 352 207H656M-10 299H652M220 440 452 236H653"/><ellipse cx="422" cy="325" rx="117" ry="47"/><path d="M347 147V67h119v80M388 113h37v34"/><ellipse class="upload-rim" cx="407" cy="154" rx="34" ry="8"/><path class="upload-net" d="m379 158 9 35h37l10-35M388 175h38"/><circle class="upload-ball" cx="281" cy="153" r="16"/><path class="upload-arc" d="M175 266Q228 60 367 125"/></svg>
+              <span class="upload-glyph" aria-hidden="true"><i>＋</i></span>
+              <strong id="file-title">把这一球放进来</strong>
+              <span id="file-hint">拖入视频，或点击选择文件</span>
+              <small>建议 3–10 秒 · 单次投篮 · 最大 200 MB</small>
+            </label>
+            <p id="file-error" class="inline-error" role="alert" hidden></p>
+            <div id="selected-video" class="selected-video" hidden><video id="video-preview" controls playsinline preload="metadata" aria-label="所选视频预览"></video><p id="preview-note">先确认全身与篮球在画面内，动作从准备持续到落地。</p><button id="remove-file" class="text-button" type="button">移除视频，重新选择</button></div>
+            <div class="demo-divider"><span>还没准备好视频？</span></div>
+            <button id="demo-file" class="button button-secondary full" type="button">先用示例体验 →</button>
+          </section>
+
+          <section class="context-panel" aria-labelledby="context-title">
+            <div class="panel-heading"><div><h2 id="context-title">这次怎么投的？</h2></div><span class="optional">可保持默认</span></div>
+            <fieldset>
+              <legend>投篮距离</legend>
+              <div class="choice-row">
+                <label><input type="radio" name="distance" value="UNKNOWN" checked><span>不确定</span></label>
+                <label><input type="radio" name="distance" value="MID_RANGE"><span>中距离</span></label>
+                <label><input type="radio" name="distance" value="THREE_POINT"><span>三分</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>想关注什么</legend>
+              <div class="goal-grid">
+                <label><input type="radio" name="goal" value="UNSPECIFIED" checked><span><b>先看整体动作</b><small>看看有没有值得留意的地方</small></span></label>
+                <label><input type="radio" name="goal" value="CHECK_ONLY"><span><b>只想检查动作</b><small>没有明显不舒服</small></span></label>
+                <label><input type="radio" name="goal" value="CONSISTENCY"><span><b>命中不稳定</b><small>先观察本次动作</small></span></label>
+                <label><input type="radio" name="goal" value="RANGE"><span><b>投不远 / 感觉费力</b><small>先看动作衔接</small></span></label>
+                <label><input type="radio" name="goal" value="DIRECTION"><span><b>左右方向不稳</b><small>先看身体移动</small></span></label>
+                <label><input type="radio" name="goal" value="COMFORT"><span><b>动作感觉别扭</b><small>看看哪一段不顺手</small></span></label>
+              </div>
+            </fieldset>
+            <div class="capture-checklist" aria-label="拍摄要求">
+              <div><span>01</span><p><strong>接近侧面</strong><small>镜头固定，不跟随篮球移动</small></p></div>
+              <div><span>02</span><p><strong>全身入镜</strong><small>准备、出手和落地都不要裁掉</small></p></div>
+              <div><span>03</span><p><strong>只留一次投篮</strong><small>当前版本分析 3–10 秒单球片段</small></p></div>
+            </div>
+            <footer class="analyze-actions">
+              <button id="start-analysis" class="button button-primary" type="button" disabled>开始分析 <span aria-hidden="true">→</span></button>
+              <p id="analyze-help">选择视频后即可开始。</p>
+            </footer>
+          </section>
+        </div>
+
+        <section id="progress-card" class="progress-card" role="status" aria-live="polite" hidden>
+          <div class="progress-top"><div><p class="eyebrow">正在分析</p><h2 id="progress-title">检查视频质量</h2></div><strong id="progress-percent">0%</strong></div>
+          <div class="progress-track"><i id="progress-bar"></i></div>
+          <ol class="progress-steps">
+            <li class="is-active">视频质量</li><li>定位动作</li><li>查看篮球位置</li><li>生成建议</li>
+          </ol>
+          <p id="progress-hint">先确认人物、篮球和完整动作是否清晰可见。</p>
+          <button id="cancel-analysis" class="text-button" type="button">取消本次体验</button>
+        </section>
+
+      </section>
+
+      <section class="view" data-view="report" aria-labelledby="report-title" hidden>
+        <header class="report-header">
+          <div><button class="back-link" type="button" data-route="home">← 返回工作台</button><p class="eyebrow">示例报告 · 单人 / 单次投篮</p><h1 id="report-title">这一球，先看动作衔接</h1></div>
+          <div class="report-actions"><button id="copy-summary" class="button button-secondary" type="button">复制摘要</button><button id="download-summary" class="button button-secondary" type="button">下载摘要</button><button class="button button-primary" type="button" data-route="analyze">分析新视频</button></div>
+        </header>
+        <p id="summary-status" class="experience-note" role="status" hidden></p>
+        <p id="report-context" class="experience-note">示例数据与示意画面 · 未分析所选视频</p>
+        <p id="report-context-guidance" class="experience-note" hidden></p>
+        <p id="coach-service-note" class="experience-note" role="status" hidden></p>
+        <details class="scenario-preview"><summary>切换示例状态</summary><div id="scenario-options" class="scenario-options" role="group" aria-label="示例结果状态"></div></details>
+
+        <aside id="capture-scope" class="capture-scope" aria-label="本次视频适用范围"></aside>
+        <nav class="report-section-nav" role="tablist" aria-label="报告内容导航">
+          <button type="button" data-report-target="report-primary">分析概览</button>
+          <button type="button" data-report-target="report-action">完整动作</button>
+          <button type="button" data-report-target="report-flight">篮球路线</button>
+          <button type="button" data-report-target="report-keyframes">关键画面</button>
+          <button type="button" data-report-target="report-quality">拍摄质量</button>
+          <button type="button" data-report-target="report-technical">专业数据</button>
+        </nav>
+
+        <section id="report-primary" class="report-hero">
+          <div class="finding-card">
+            <div class="finding-top"><span class="status-chip observation">本次重点</span><span class="confidence">示例证据 · 第 18–31 帧</span></div>
+            <p class="eyebrow">本次最值得先看</p>
+            <h2>球抬到胸口时，身体还在下沉</h2>
+            <p class="finding-observation"><strong>本次观察到</strong><span>球已抬到胸口附近，身体仍在继续下沉。</span></p>
+            <div class="cue-box"><span class="cue-index">下一球</span><div><strong>先开始屈膝，再让球和身体一起连续向上。</strong><p>先在近距离慢速试 5 球，只改这一件事。</p></div></div>
+            <button id="result-next" class="button button-primary" type="button">按这个提示再看一球</button>
+            <details class="finding-explanation"><summary>理解这条建议</summary><div class="conditional-note"><p><strong>这意味着什么</strong>球先举起又回落，可能让出手前多一次调整。可以试着连贯完成，再比较手感和进球表现。</p></div><div class="result-boundary"><strong>这次看不清的细节</strong><p id="result-withheld"></p></div></details>
+          </div>
+
+          <div class="evidence-card">
+            <div class="video-stage" aria-label="模拟的处理后证据画面">
+              <svg id="evidence-svg" viewBox="0 0 720 440" role="img" aria-labelledby="evidence-title evidence-desc">
+                <title id="evidence-title">处理后的投篮动作示意</title>
+                <desc id="evidence-desc">显示当前帧的人体骨架、篮球和关键事件标记。</desc>
+                <defs><linearGradient id="stageGlow" x1="0" x2="1"><stop stop-color="#152337"/><stop offset="1" stop-color="#0a111c"/></linearGradient></defs>
+                <rect width="720" height="440" fill="url(#stageGlow)"/>
+                <path class="court-svg" d="M0 374H720M487 374c0-93 55-150 148-150M624 224v150M586 224h76"/>
+                <path id="motion-path" d="M350 250 Q389 176 472 116"/>
+                <g id="skeleton-lines"></g><g id="skeleton-points"></g>
+                <circle id="ball-node" r="13" cx="350" cy="250"/>
+                <g class="event-marker"><line x1="386" y1="40" x2="386" y2="374"/><text x="398" y="66">动作证据区间</text></g>
+              </svg>
+              <div class="stage-top"><span id="phase-label">开始屈膝</span><span>示意回放</span></div>
+              <button id="play-evidence" class="play-button" type="button" aria-label="播放证据片段">▶</button>
+              <div class="stage-legend"><span><i class="dot joint"></i>用于判断的关节</span><span><i class="dot ball"></i>篮球位置</span></div>
+            </div>
+            <div class="scrubber">
+              <div class="scrubber-labels"><strong id="frame-label">第 18 帧 · 0.60 秒</strong><span id="frame-note">下肢开始下沉</span></div>
+              <input id="frame-slider" type="range" min="0" max="3" value="0" aria-label="对应片段回放进度">
+              <div class="evidence-controls"><button id="evidence-previous" type="button">← 上一帧</button><button id="evidence-next" type="button">下一帧 →</button><label>回放速度 <select id="evidence-speed"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option></select></label></div>
+              <div class="event-labels" aria-hidden="true"><span>屈膝</span><span>抬球</span><span>最低点</span><span>向上</span></div>
+            </div>
+          </div>
+          <details id="state-evidence" class="state-evidence" hidden><summary>这次能看清哪些动作</summary><h3 id="state-evidence-title"></h3><p id="state-evidence-note"></p></details>
+        </section>
+        <details id="source-review" class="report-disclosure" hidden><summary><span><b>回看所选原视频</b><small>本地原片，未叠加分析结果</small></span><span class="disclosure-toggle" aria-hidden="true">＋</span></summary><video id="source-video" controls playsinline preload="metadata" aria-label="所选原视频"></video></details>
+
+        <section id="report-more" class="report-more" aria-label="分析详情">
+        <section class="supporting-section" aria-labelledby="supporting-title">
+          <div class="section-heading"><div><h2 id="supporting-title">补充观察</h2></div></div>
+          <div id="supporting-grid" class="supporting-grid"></div>
+        </section>
+
+        <section class="report-support">
+          <details class="report-disclosure metric-disclosure"><summary><span><b>为什么给出这条观察</b><small>查看关键帧与动作时间差 · 第 18–31 帧</small></span><span class="disclosure-toggle" aria-hidden="true">＋</span></summary><div class="metric-grid" id="metric-grid"></div></details>
+
+          <div class="detail-columns">
+            <details class="disclosure">
+              <summary><span><b>练习方案</b><small>一次只改变一个动作</small></span><i aria-hidden="true">＋</i></summary>
+              <div class="disclosure-body drill-plan">
+                <ol><li><span>01</span><div><strong>感觉线索</strong><p>膝盖先松开，球不要抢先上抬。</p></div></li><li><span>02</span><div><strong>练习方法</strong><p>近距离、慢速度，5 球一组，共 2 组。</p></div></li><li><span>03</span><div><strong>成功标准</strong><p>球和身体从最低点附近开始连续向上。</p></div></li></ol>
+              </div>
+            </details>
+            <details class="disclosure">
+              <summary><span><b>拍摄质量与限制</b><small>哪些能看，哪些暂时不能判断</small></span><i aria-hidden="true">＋</i></summary>
+              <div class="disclosure-body limits-list"><p><span class="check">✓</span>身体动作和关键帧清晰可见</p><p><span class="check">✓</span>这段一直跟着同一位投篮者</p><p><span class="dash">—</span>普通视频不能判断指尖发力与篮球后旋</p><p><span class="dash">—</span>本次没有篮筐标定，不显示球速和出手角</p></div>
+            </details>
+          </div>
+        </section>
+
+        <section class="deep-report" aria-labelledby="deep-report-title">
+          <div class="section-heading deep-report-heading"><div><p class="eyebrow">完整报告</p><h2 id="deep-report-title">完整动作和对应画面</h2></div><p>按模块回看完整动作、篮球路线和拍摄细节。</p></div>
+
+          <article id="report-action" class="report-module action-review-module">
+            <header class="module-header"><div><span class="module-number">01</span><p class="eyebrow">完整动作</p><h3>沿时间线回看每个关键时刻</h3></div><span class="module-status good">动作可回看</span></header>
+            <div class="action-review-layout">
+              <div class="review-visual" aria-hidden="true">
+                <div class="review-court"></div><div class="review-player"><i></i><b></b><em></em></div><div class="review-ball"></div>
+                <span id="action-frame-badge" class="action-frame-badge">第 8 帧</span>
+              </div>
+              <div class="action-review-copy">
+                <p class="eyebrow" id="action-phase-label">准备</p>
+                <h4 id="action-time-label">0.27 秒</h4>
+                <p id="action-note">身体稳定，篮球位于腰部附近。</p>
+                <div class="review-stats"><span>身体动作 <b>66 / 72 帧</b></span><span>篮球候选 <b>19 帧</b></span><span>确认离手 <b>第 38 帧</b></span></div>
+              </div>
+            </div>
+            <div id="action-timeline" class="action-timeline" aria-label="完整动作关键时刻"></div>
+          </article>
+
+          <article id="report-flight" class="report-module flight-module">
+            <header class="module-header"><div><span class="module-number">02</span><p class="eyebrow">篮球路线</p><h3>这次看到了多少篮球</h3></div><span id="flight-status-chip" class="module-status partial">路线不完整</span></header>
+            <div class="flight-layout">
+              <div class="flight-chart">
+                <svg viewBox="0 0 720 330" role="img" aria-labelledby="flight-chart-title flight-chart-desc">
+                  <title id="flight-chart-title">离手后的篮球路线</title><desc id="flight-chart-desc">实线表示直接观测，虚线表示短暂缺失补位。</desc>
+                  <path class="flight-court" d="M0 290H720M590 290V116M548 116h85M557 124c19 12 45 12 65 0"/>
+                  <path id="observed-flight-path" class="flight-observed" d=""/><path id="estimated-flight-path" class="flight-estimated" d=""/>
+                  <g id="observed-flight-points"></g><g id="estimated-flight-points"></g>
+                </svg>
+                <div class="flight-legend"><span><i class="observed"></i>直接看到</span><span><i class="estimated"></i>短暂补位</span><span><i class="missing"></i>中间缺帧</span></div>
+              </div>
+              <div class="flight-copy"><p class="eyebrow">篮球怎么飞</p><h4 id="flight-headline"></h4><p id="flight-description"></p><div id="flight-facts" class="flight-facts"></div><div class="withheld-box"><strong>这次算不准的内容</strong><span>球速、出手角、入筐角</span><small>需要看清球路和画面中的距离参照。</small></div></div>
+            </div>
+          </article>
+
+          <article id="report-keyframes" class="report-module keyframes-module">
+            <header class="module-header"><div><span class="module-number">03</span><p class="eyebrow">动作关键画面</p><h3>准备、下沉、离手与随挥</h3></div><span class="module-status neutral">5 个时刻</span></header>
+            <div id="keyframes-grid" class="keyframes-grid"></div>
+          </article>
+
+          <div id="report-quality" class="audit-grid">
+            <article class="report-module quality-module">
+              <header class="module-header compact"><div><span class="module-number">04</span><p class="eyebrow">拍摄适用性</p><h3>哪些结果可以使用</h3></div></header>
+              <div id="quality-list" class="quality-list-next"></div>
+            </article>
+            <article class="report-module pipeline-module">
+              <header class="module-header compact"><div><span class="module-number">05</span><p class="eyebrow">分析过程</p><h3>系统看到了什么</h3></div></header>
+              <ol id="pipeline-list" class="pipeline-list-next"></ol>
+              <details class="inline-details"><summary>查看视频信息</summary><dl id="video-info-list" class="video-info-list-next"></dl></details>
+            </article>
+          </div>
+
+          <details id="report-technical" class="technical-module">
+            <summary><span><b>专业核对与逐帧证据</b><small>给教练、研究人员或问题排查使用</small></span><i aria-hidden="true">＋</i></summary>
+            <div class="technical-body">
+              <div id="technical-facts" class="technical-facts"></div>
+              <section class="frame-inspector-next" aria-labelledby="frame-inspector-title">
+                <div><p class="eyebrow">逐帧证据</p><h3 id="frame-inspector-title">篮球观测时间线</h3><p>每个方块对应一个采样帧；颜色之外同时提供状态文字。</p></div>
+                <div id="observation-timeline" class="observation-timeline-next"></div>
+                <div id="observation-readout" class="observation-readout" role="status" aria-live="polite"></div>
+              </section>
+              <details class="raw-details-next"><summary>查看模拟开发者数据</summary><pre id="raw-technical-data"></pre></details>
+            </div>
+          </details>
+        </section>
+
+        </section>
+        <section class="next-step-banner" hidden><div><p class="eyebrow">带着一个重点去练</p><h2>先慢速试一组，再拍下一球。</h2><p>保持相同机位，完整拍下准备、出手与落地。</p></div><button class="button button-light" type="button" data-route="analyze">分析下一球</button></section>
+      </section>
+
+      <section class="view" data-view="library" aria-labelledby="library-title" hidden>
+        <header class="page-header compact-header"><div><p class="eyebrow">训练记录 · 示例</p><h1 id="library-title">每一球，都方便回看</h1><p>按距离筛选，或搜索观察内容。示例记录会打开对应的结果状态，尚未保存真实分析记录。</p></div><button class="button button-primary" type="button" data-route="analyze">＋ 新建分析</button></header>
+        <div class="library-toolbar">
+          <div class="filter-tabs" role="group" aria-label="筛选训练记录"><button class="is-active" type="button" data-filter="全部">全部</button><button type="button" data-filter="中距离">中距离</button><button type="button" data-filter="三分">三分</button></div>
+          <label class="search-field"><span class="sr-only">搜索训练记录</span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="library-search" type="search" placeholder="搜索日期或观察"></label>
+        </div>
+        <div class="library-stats"><article><span>当前模式</span><strong>单球回看</strong><small>一次关注一个完整动作</small></article><article><span>记录检索</span><strong>距离 / 观察</strong><small>筛选与搜索可以一起使用</small></article><article><span>后续能力</span><strong>个人基线</strong><small>尚未开放跨球比较</small></article></div>
+        <section class="library-card" aria-labelledby="records-title"><div class="table-heading"><h2 id="records-title">全部记录</h2><span id="record-count">4 条</span></div><div id="library-list" class="library-list"></div></section>
+      </section>
+    </main>
+
+    <nav class="mobile-nav" aria-label="移动端导航">
+      <button class="is-active" type="button" data-route="home"><span>⌂</span>首页</button>
+      <button type="button" data-route="analyze"><span>＋</span>分析</button>
+      <button type="button" data-route="report"><span>◫</span>报告</button>
+      <button type="button" data-route="library"><span>≡</span>记录</button>
+    </nav>
+  </div>
+  <script src="mock-data.js"></script>
+  <script src="model.js"></script>
+  <script src="live.js?v=20261105-video"></script>
+  <script src="app.js"></script>
+</body>
+</html>

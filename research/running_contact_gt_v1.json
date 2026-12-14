@@ -1,0 +1,44 @@
+{
+  "version": "running-contact-review-v1",
+  "created_at": "2026-09-27",
+  "definition": "落脚附近窗口：鞋底首次接近或接触地面的可见帧段。普通视频存在运动模糊，因此不声明测力台意义上的精确触地帧。",
+  "evaluation_scope": "逐帧扫描完整可见区间，并同时统计误检与漏检；进入画面、离开画面和被遮挡的边界帧不计入。",
+  "clips": [
+    {
+      "video": "pexels_8533913_side_track.mp4",
+      "source_fps": 25.0,
+      "evaluable_frame_range": [95, 153],
+      "predicted_frames": [99, 116, 132, 149],
+      "visible_contact_windows": [[97, 101], [114, 118], [130, 134], [147, 151]],
+      "complete_visible_contacts": 4,
+      "supported_predictions": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "review_artifact": "artifacts/running_8533913_predicted_contact_review.jpg"
+    },
+    {
+      "video": "pexels_8401338_urban_side.mp4",
+      "source_fps": 30.0,
+      "evaluable_frame_range": [27, 203],
+      "predicted_frames": [30, 48, 70, 82, 94, 112, 138, 156, 178, 200],
+      "visible_contact_windows": [[29, 33], [47, 51], [69, 73], [80, 84], [92, 96], [110, 115], [136, 141], [154, 159], [176, 181], [198, 203]],
+      "complete_visible_contacts": 10,
+      "supported_predictions": 10,
+      "precision": 1.0,
+      "recall": 1.0,
+      "review_artifacts": [
+        "artifacts/running_840_full_contact_1.jpg",
+        "artifacts/running_840_full_contact_2.jpg",
+        "artifacts/running_840_full_contact_3.jpg",
+        "artifacts/running_840_full_contact_4.jpg",
+        "artifacts/running_840_contact_dense_1.jpg",
+        "artifacts/running_840_contact_dense_2.jpg",
+        "artifacts/running_840_116_140_each.jpg"
+      ]
+    }
+  ],
+  "non_evaluable_clips": [
+    {"video": "pexels_3048883_riverside_side.mp4", "reason": "双脚被画面裁掉"},
+    {"video": "pexels_11966895_rural_side.mp4", "reason": "跑者过小，连续骨架不足"}
+  ]
+}

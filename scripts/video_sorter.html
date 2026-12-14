@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>篮球视频素材筛选器</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0d1210; --panel:#151d19; --line:#2a3730; --text:#f4f7f5; --muted:#9eadA5; --green:#c9ff4a; --orange:#ff7b50; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif; }
+    main { width:min(1500px,96vw); margin:20px auto 40px; }
+    header { display:flex; justify-content:space-between; gap:20px; align-items:end; margin-bottom:16px; }
+    h1 { margin:0; font-size:clamp(25px,3vw,42px); }
+    .summary { color:var(--muted); text-align:right; }
+    .layout { display:grid; grid-template-columns:minmax(0,1fr) 390px; gap:18px; }
+    .viewer,.controls { background:var(--panel); border:1px solid var(--line); border-radius:22px; overflow:hidden; }
+    .video-wrap { min-height:65vh; display:grid; place-items:center; background:#000; }
+    video { width:100%; max-height:72vh; display:block; }
+    .meta { padding:16px 20px 20px; }
+    .name { font-size:20px; font-weight:800; overflow-wrap:anywhere; }
+    .path { margin-top:6px; color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
+    .details { margin-top:8px; color:#ced8d1; }
+    .nav { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:18px; border-bottom:1px solid var(--line); }
+    button { border:0; border-radius:13px; padding:14px 12px; background:#28332d; color:white; font:inherit; font-weight:800; cursor:pointer; }
+    button:hover { filter:brightness(1.16); }
+    button:disabled { opacity:.35; cursor:not-allowed; }
+    .actions { display:grid; gap:9px; padding:18px; }
+    .actions button { text-align:left; }
+    .primary { background:var(--green); color:#14200f; }
+    .hard { background:#76582a; }
+    .nba { background:#354660; }
+    .delete { margin-top:10px; background:#6e2929; }
+    .hint { padding:0 18px 18px; color:var(--muted); font-size:13px; }
+    .message { min-height:24px; margin-top:10px; color:var(--green); }
+    .empty { padding:80px 30px; text-align:center; color:var(--muted); font-size:20px; }
+    @media(max-width:900px){ .layout{grid-template-columns:1fr}.video-wrap{min-height:40vh}.summary{text-align:left}header{align-items:start;flex-direction:column} }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>篮球视频素材筛选器</h1><div class="message" id="message"></div></div>
+    <div class="summary" id="summary">正在读取视频……</div>
+  </header>
+  <section class="layout">
+    <div class="viewer" id="viewer">
+      <div class="video-wrap"><video id="video" controls autoplay preload="metadata"></video></div>
+      <div class="meta">
+        <div class="name" id="name"></div>
+        <div class="details" id="details"></div>
+        <div class="path" id="path"></div>
+      </div>
+    </div>
+    <aside class="controls">
+      <div class="nav"><button id="previous">← 上一个</button><button id="next">下一个 →</button></div>
+      <div class="actions">
+        <button class="primary" data-category="useful_long">有用的投篮长视频</button>
+        <button data-category="single_pending">待处理的单次投篮视频</button>
+        <button data-category="single_processed">处理好的单次投篮视频</button>
+        <button class="hard" data-category="hard">困难测试视频</button>
+        <button class="nba" data-category="nba">暂时没用的 NBA 视频</button>
+        <button data-category="pending">暂时拿不准，稍后再看</button>
+        <button class="delete" id="delete">永久删除视频</button>
+      </div>
+      <div class="hint">方向键切换视频，空格播放或暂停。分类后自动显示下一个视频。永久删除需要再次确认。</div>
+    </aside>
+  </section>
+</main>
+<script>
+  let items = [], index = 0, busy = false;
+  const video = document.querySelector('#video');
+  const message = document.querySelector('#message');
+  const controls = [...document.querySelectorAll('button')];
+
+  async function loadItems(keepIndex = false) {
+    const response = await fetch('/api/items');
+    const data = await response.json();
+    items = data.items;
+    if (!keepIndex) index = 0;
+    index = Math.max(0, Math.min(index, items.length - 1));
+    document.querySelector('#summary').textContent = `${data.count} 个待分类视频 · ${data.size_gib} GiB`;
+    show();
+  }
+
+  function show() {
+    const item = items[index];
+    const viewer = document.querySelector('#viewer');
+    controls.forEach(button => button.disabled = !item || busy);
+    if (!item) {
+      video.removeAttribute('src'); video.load();
+      viewer.innerHTML = '<div class="empty">没有待分类视频了</div>';
+      return;
+    }
+    video.src = `/api/video/${item.id}`;
+    document.querySelector('#name').textContent = item.name;
+    document.querySelector('#path').textContent = item.path;
+    document.querySelector('#details').textContent = `第 ${index + 1} / ${items.length} 个 · ${item.size_mb} MB`;
+    document.querySelector('#previous').disabled = busy || index === 0;
+    document.querySelector('#next').disabled = busy || index === items.length - 1;
+  }
+
+  function releaseVideo() {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  }
+
+  async function act(url, body) {
+    if (busy || !items[index]) return;
+    busy = true; message.textContent = '正在处理……'; releaseVideo();
+    controls.forEach(button => button.disabled = true);
+    await new Promise(resolve => setTimeout(resolve, 120));
+    try {
+      const response = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.detail || '操作失败');
+      items.splice(index, 1);
+      if (index >= items.length) index = Math.max(0, items.length - 1);
+      message.textContent = result.message;
+    } catch (error) {
+      message.textContent = error.message;
+      await loadItems(true);
+    } finally {
+      busy = false; show();
+      document.querySelector('#summary').textContent = `${items.length} 个待分类视频`;
+    }
+  }
+
+  document.querySelector('#previous').onclick = () => { if(index > 0){ index--; show(); } };
+  document.querySelector('#next').onclick = () => { if(index < items.length - 1){ index++; show(); } };
+  document.querySelectorAll('[data-category]').forEach(button => button.onclick = () => act('/api/classify', {item_id:items[index].id, category:button.dataset.category}));
+  document.querySelector('#delete').onclick = () => {
+    const item = items[index];
+    if (item && confirm(`确定永久删除这个视频吗？\n\n${item.name}\n\n删除后无法恢复。`)) act('/api/delete', {item_id:item.id});
+  };
+  document.addEventListener('keydown', event => {
+    if (event.target.tagName === 'BUTTON') return;
+    if (event.key === 'ArrowLeft' && index > 0) { index--; show(); }
+    if (event.key === 'ArrowRight' && index < items.length - 1) { index++; show(); }
+    if (event.code === 'Space') { event.preventDefault(); video.paused ? video.play() : video.pause(); }
+  });
+  loadItems().catch(error => message.textContent = `读取失败：${error.message}`);
+</script>
+</body>
+</html>

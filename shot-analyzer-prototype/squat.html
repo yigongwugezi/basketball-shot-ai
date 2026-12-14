@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#17201c" />
+    <link rel="icon" href="data:," />
+    <title>P-SQUAT 深蹲分析</title>
+    <link rel="stylesheet" href="./motion.css?v=20260928-6" />
+  </head>
+  <body>
+    <header class="motion-nav">
+      <a class="motion-brand" href="/"><span>P</span><b>MOTION</b><small>个人动作实验室</small></a>
+      <nav aria-label="产品导航"><a href="/basketball">投篮</a><a href="/running">跑步</a><a href="/squat" aria-current="page">深蹲</a></nav>
+      <div class="service-state"><i></i><span id="serviceStatus">正在连接…</span></div>
+    </header>
+    <main class="run-main">
+      <section id="uploadSection" class="run-upload">
+        <div class="run-intro">
+          <p class="kicker">P-SQUAT · 单组深蹲</p>
+          <h1>上传一组侧面深蹲，<br /><em>逐次检查动作深度。</em></h1>
+          <p>从侧面拍一组 2–8 次深蹲，从站直拍到最后一次站起。</p>
+          <div class="run-scope"><b>目前可以分析</b><span>深蹲次数</span><span>达到判定深度的次数</span><span>最低点膝盖角度</span><span>髋部高度</span><span>上身前倾</span><span>动作节奏</span></div>
+        </div>
+        <div class="upload-card">
+          <div class="upload-head"><div><small>开始分析</small><strong>上传连续深蹲视频</strong></div><span>5–30 秒</span></div>
+          <div class="run-preview">
+            <video id="videoPreview" controls playsinline></video>
+            <div id="emptyPreview"><div class="side-camera" aria-hidden="true">↕</div><b>手机固定在身体侧面</b><span>从站直到最低点，完整拍到肩、髋、膝和双脚</span></div>
+          </div>
+          <details class="film-guide"><summary>怎么拍更容易分析</summary><ol><li><b>固定侧面</b><span>手机与髋部大致同高，不要跟随移动。</span></li><li><b>完整全身</b><span>肩、髋、膝和双脚始终留在画面内。</span></li><li><b>连续一组</b><span>从站直开始，完成 2–8 次，再回到站直。</span></li></ol></details>
+          <label class="run-drop" for="videoInput"><input id="videoInput" type="file" accept="video/*" /><span>＋</span><div><b>选择深蹲视频</b><small id="fileHint">MP4、MOV 等常见格式</small></div><strong>浏览文件</strong></label>
+          <div class="run-actions"><button id="analyzeButton" disabled>分析这组深蹲</button><button id="resetButton" class="ghost" disabled>重新选择</button></div>
+          <div id="progress" class="run-progress" hidden><div><b>正在分析深蹲动作</b><span id="progressTime">0 秒</span></div><i><em></em></i><small>系统会逐帧寻找每次最低点，通常需要几秒到几十秒。</small></div>
+          <p id="notice" class="run-notice" hidden></p>
+        </div>
+      </section>
+
+      <section id="results" class="run-results" hidden>
+        <header class="result-head"><div><p class="kicker">本组深蹲</p><h2>分析结果</h2><span id="resultFileName"></span></div><button id="newVideoButton" class="ghost">分析新视频</button></header>
+        <article class="run-diagnosis">
+          <div class="diagnosis-title"><small id="diagnosisKicker">这组先看这一点</small><h3 id="findingTitle"></h3><p id="findingObservation"></p></div>
+          <div class="evidence-player">
+            <div class="canvas-stage"><video id="evidenceVideo" muted playsinline></video><canvas id="poseCanvas"></canvas><span id="phaseBadge">最低点证据</span></div>
+            <div class="player-controls"><button id="prevFrame">−1 帧</button><button id="playEvidence">播放证据</button><button id="nextFrame">+1 帧</button><span id="frameReadout"></span></div>
+            <input id="timeline" type="range" min="0" max="1" step="1" value="0" aria-label="证据帧时间轴" />
+          </div>
+          <div class="finding-copy">
+            <div><small>这是什么意思</small><p id="findingMeaning"></p></div>
+            <div class="cue-box"><small>下一组怎么做</small><strong id="findingCue"></strong></div>
+            <p class="evidence-note" id="evidenceNote"></p>
+          </div>
+        </article>
+        <section id="metricSection" class="metric-section"><div class="section-heading"><p class="kicker">本组结果</p><h3>次数、深度和动作节奏</h3></div><div id="metricGrid" class="metric-grid"></div></section>
+        <details id="repDetails" class="run-details" open><summary><span><b>逐次深蹲</b><small>点击任意一次，回到对应最低点</small></span></summary><div id="repList" class="contact-list"></div></details>
+        <details class="run-details"><summary><span><b>分析边界</b><small>哪些能看，哪些不能从普通视频得出</small></span></summary><div class="limitations"><ul id="limitationList"></ul><p id="technicalFacts"></p></div></details>
+      </section>
+    </main>
+    <script src="./motion-pose.js?v=20260928-2"></script>
+    <script src="./squat.js?v=20260928-copy1"></script>
+  </body>
+</html>

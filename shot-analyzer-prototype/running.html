@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#17201c" />
+    <link rel="icon" href="data:," />
+    <title>P-RUN 跑姿分析</title>
+    <link rel="stylesheet" href="./motion.css?v=20260928-6" />
+  </head>
+  <body>
+    <header class="motion-nav">
+      <a class="motion-brand" href="/"><span>P</span><b>MOTION</b><small>个人动作实验室</small></a>
+      <nav aria-label="产品导航"><a href="/basketball">投篮</a><a href="/running" aria-current="page">跑步</a><a href="/squat">深蹲</a></nav>
+      <div class="service-state"><i id="serviceDot"></i><span id="serviceStatus">正在连接…</span></div>
+    </header>
+    <main class="run-main">
+      <section id="uploadSection" class="run-upload">
+        <div class="run-intro">
+          <p class="kicker">P-RUN · 单段跑姿</p>
+          <h1>上传一段侧面跑步，<br /><em>逐步回看落脚。</em></h1>
+          <p>从侧面拍一段匀速跑，至少拍清 4 次落脚。</p>
+          <div class="run-scope"><b>目前可以分析</b><span>落脚位置</span><span>落脚时膝盖角度</span><span>上身稳定性</span><span>身体上下起伏</span><span>步频</span></div>
+        </div>
+        <div class="upload-card">
+          <div class="upload-head"><div><small>开始分析</small><strong>上传连续跑步视频</strong></div><span>4–20 秒</span></div>
+          <div class="run-preview">
+            <video id="videoPreview" controls playsinline></video>
+            <div id="emptyPreview"><div class="side-camera" aria-hidden="true">▣</div><b>手机固定在跑者侧面</b><span>完整拍到头部、髋、双膝和双脚</span></div>
+          </div>
+          <details class="film-guide"><summary>怎么拍更容易分析</summary><ol><li><b>固定侧面</b><span>手机与腰部大致同高，不要跟随摇晃。</span></li><li><b>留出全身</b><span>跑者从头到脚始终在画面内，最好只有一个人。</span></li><li><b>连续跑动</b><span>保持同一速度，至少拍清 4 次落脚；4–6 个完整周期更稳。</span></li></ol></details>
+          <label class="run-drop" for="videoInput"><input id="videoInput" type="file" accept="video/*" /><span>＋</span><div><b>选择跑步视频</b><small id="fileHint">MP4、MOV 等常见格式</small></div><strong>浏览文件</strong></label>
+          <div class="run-actions"><button id="analyzeButton" disabled>分析这段跑姿</button><button id="resetButton" class="ghost" disabled>重新选择</button></div>
+          <div id="progress" class="run-progress" hidden><div><b id="progressLabel">正在分析跑步动作</b><span id="progressTime">0 秒</span></div><i><em></em></i><small>系统会逐帧寻找落脚时刻，通常需要几十秒。</small></div>
+          <p id="notice" class="run-notice" hidden></p>
+        </div>
+      </section>
+
+      <section id="results" class="run-results" hidden>
+        <header class="result-head"><div><p class="kicker">本段跑姿</p><h2>分析结果</h2><span id="resultFileName"></span></div><button id="newVideoButton" class="ghost">分析新视频</button></header>
+        <article class="run-diagnosis">
+          <div class="diagnosis-title"><small id="diagnosisKicker">这次先看这一点</small><h3 id="findingTitle"></h3><p id="findingObservation"></p></div>
+          <div class="evidence-player">
+            <div class="canvas-stage"><video id="evidenceVideo" muted playsinline></video><canvas id="poseCanvas"></canvas><span id="phaseBadge">动作证据</span></div>
+            <div class="player-controls"><button id="prevFrame" aria-label="上一帧">−1 帧</button><button id="playEvidence">播放证据</button><button id="nextFrame" aria-label="下一帧">+1 帧</button><span id="frameReadout"></span></div>
+            <input id="timeline" type="range" min="0" max="1" step="1" value="0" aria-label="证据帧时间轴" />
+          </div>
+          <div class="finding-copy">
+            <div><small>这是什么意思</small><p id="findingMeaning"></p></div>
+            <div class="cue-box"><small>下一次怎么做</small><strong id="findingCue"></strong></div>
+            <p class="evidence-note" id="evidenceNote"></p>
+          </div>
+        </article>
+
+        <section id="metricSection" class="metric-section"><div class="section-heading"><p class="kicker">本段结果</p><h3>步频和主要动作数据</h3></div><div id="metricGrid" class="metric-grid"></div></section>
+        <details id="contactDetails" class="run-details" open><summary><span><b>逐次落脚</b><small>点击任意一次，回到对应画面</small></span></summary><div id="contactList" class="contact-list"></div></details>
+        <details class="run-details"><summary><span><b>分析边界</b><small>哪些是估计，哪些不能从普通视频得出</small></span></summary><div class="limitations"><ul id="limitationList"></ul><p id="technicalFacts"></p></div></details>
+      </section>
+    </main>
+    <script src="./motion-pose.js?v=20260928-2"></script>
+    <script src="./running.js?v=20260928-copy1"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+roboflow
+ultralytics
+fastapi
+uvicorn
+python-multipart
+kaggle
+rtmlib==0.0.16
