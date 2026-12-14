@@ -86,6 +86,7 @@ class CoachAgentContractTests(unittest.TestCase):
                     raise OSError("disk full")
 
             with (
+                patch("backend.coach_agent.shutil.which", return_value="curl.exe"),
                 patch("backend.coach_agent.tempfile.NamedTemporaryFile", return_value=FailingFile()),
                 self.assertRaisesRegex(OSError, "disk full"),
             ):
